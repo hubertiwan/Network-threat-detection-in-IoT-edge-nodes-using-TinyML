@@ -6,19 +6,18 @@ System klasyfikuje ruch sieciowy bezpośrednio na mikrokontrolerze ESP32. Ruch j
 ## Zawartość
 | Ścieżka | Opis |
 |---|---|
-| `python/01_pcap_preprocessing.py` | odczyt plików PCAP, okna, cechy, balansowanie klas, podział 80/20, skalowanie |
-| `python/02_train_mlp.py` | uczenie MLP |
-| `python/03_train_1dcnn.py` | uczenie 1D CNN |
-| `python/04_train_catboost.py` | CatBoost w wariantach tiny, medium i large |
-| `python/04b_shuffle_test.py` | test pomieszania kolejności pakietów w oknach |
-| `python/05_quantization_pruning.py` | kwantyzacja (float16, int8 dynamic, int8 full) i przycinanie wag |
-| `python/06_memory_analysis.py` | szacowanie zajętości RAM i flash na tle limitu 350 KB |
-| `python/07_optuna_mlp.py`, `python/08_optuna_cnn.py` | strojenie dwukryterialne w Optunie (F1-macro i rozmiar modelu) |
-| `python/export_to_esp32.py` | eksport modelu int8 i parametrów skalera do plików `.h` |
-| `python/toniot/` | etap wstępny na zbiorze ToN_IoT |
-| `esp32/IDS_ESP32_FINAL/` | program na ESP32: inferencja, serwer TCP, pomiar mocy (INA219) |
-| `pomiary/pomiar_logger.py` | zapis danych z portu szeregowego do CSV, sterowanie testami, wysyłanie okien przez TCP |
-| `pomiary/analiza_energii.py` | wyznaczanie energii metodą różnicową, tabele i wykresy |
+| `01_pcap_preprocessing.py` | odczyt plików PCAP, okna, cechy, balansowanie klas, podział 80/20, skalowanie |
+| `02_train_mlp.py` | uczenie MLP |
+| `03_train_1dcnn.py` | uczenie 1D CNN |
+| `04_train_catboost.py` | CatBoost w wariantach tiny, medium i large |
+| `04b_shuffle_test.py` | test pomieszania kolejności pakietów w oknach |
+| `05_quantization_pruning.py` | kwantyzacja (float16, int8 dynamic, int8 full) i przycinanie wag |
+| `06_memory_analysis.py` | szacowanie zajętości RAM i flash na tle limitu 350 KB |
+| `07_optuna_mlp.py`, `08_optuna_cnn.py` | strojenie dwukryterialne w Optunie (F1-macro i rozmiar modelu) |
+| `export_to_esp32.py` | eksport modelu int8 i parametrów skalera do plików `.h` |
+| `IDS_ESP32_FINAL/` | program na ESP32: inferencja, serwer TCP, pomiar mocy (INA219) |
+| `pomiar_logger.py` | zapis danych z portu szeregowego do CSV, sterowanie testami, wysyłanie okien przez TCP |
+| `analiza_energii.py` | wyznaczanie energii metodą różnicową, tabele i wykresy |
 
 ## Wymagania
 - Python 3.10, zależności: `pip install -r requirements.txt`
