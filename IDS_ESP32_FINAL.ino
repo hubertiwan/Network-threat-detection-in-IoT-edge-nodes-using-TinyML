@@ -19,7 +19,7 @@
 #include "class_names.h"
 #include "test_sample.h"
 
-// TensorFlow Lite Micro (TFLM):
+// TensorFlow Lite Micro:
 //  - pakiet esp32 w wersji 3.x ma TFLM wbudowane (komponent esp-tflite-micro od Espressif, z przyspieszeniem ESP-NN) — nic nie trzeba doinstalowywać;
 //  - pakiet esp32 w wersji 2.x nie ma TFLM, wtedy używamy biblioteki Chirale_TensorFlowLite (Menedżer bibliotek).
 #if ESP_ARDUINO_VERSION_MAJOR < 3
@@ -31,22 +31,22 @@
 #define USE_CNN 0     // 0 = MLP (20 statystyk), 1 = 1D CNN (32x10)
 
 const char* WIFI_SSID = "";   // sieć 2,4 GHz (ESP32 nie widzi 5 GHz)
-const char* WIFI_PASS = "";
+const char* WIFI_PASS = "";   // zmeinne w pliku secrets.h
 const uint16_t TCP_PORT = 5000;
 
 #define I2C_SDA        21
 #define I2C_SCL        22
 #define I2C_FREQ_HZ    100000     // AM2320 obsługuje I2C tylko do 100 kHz
 
-#define R_SHUNT_OHM    0.1f        // bocznik na płytce INA219 (Adafruit: 0,1 Ω)
+#define R_SHUNT_OHM    0.1f        // bocznik na płytce INA219 (0,1 Ω)
 #define REPORT_MS      200         // co ile ms linia PWR
-#define ENV_PERIOD_MS  3000        // AM2320: odczyt nie częściej niż co 2 s (z zapasem)
+#define ENV_PERIOD_MS  3000        // AM2320: odczyt nie częściej niż co 2 s (zapas)
 #define T_ALERT_C      35.0f       // próg alarmu temperatury
 #define SETTLE_MS      2000        // odczekanie przed startem pomiaru w teście
 
 #define FW_VERSION     "1.0"
 
-// MODEL
+// Model
 
 #if USE_CNN
   #define MODEL_NAME "CNN"
@@ -71,16 +71,16 @@ static TfLiteTensor* g_in = nullptr;
 static TfLiteTensor* g_out = nullptr;
 
 
-// CZUJNIKI I ICH WSPÓŁDZIELENIE
+// Czukniki i ich współdzielenie
 
-// Dwa zadania (pomiar mocy na rdzeniu 0 i główna pętla na rdzeniu 1) używają tej samej magistrali I2C. Mutex gwarantuje, że w danej chwili rozmawia z nią tylko jedno z nich (inaczej transakcje by się przeplatały).
+// Dwa zadania (pomiar mocy na rdzeniu 0 i główna pętla na rdzeniu 1) używają tej samej magistrali I2C. Mutex gwarantuje, że w danej chwili rozmawia z nią tylko jedno z nich
 static SemaphoreHandle_t g_i2cMutex = nullptr;
 static Adafruit_INA219 g_ina;
 static Adafruit_AM2320 g_am(&Wire);
 static volatile bool g_inaOk = false;
 static bool g_amOk = false;
 
-// Typy (struct, enum) muszą stać PRZED pierwszą funkcją — Arduino IDE wstawia automatyczne prototypy funkcji właśnie w tym miejscu. Akumulator pomiarów mocy (sumy, z których liczymy średnie i odchylenie)
+// Typy (struct, enum) muszą stać przed pierwszą funkcją — Arduino IDE wstawia automatyczne prototypy funkcji właśnie w tym miejscu. Akumulator pomiarów mocy (sumy, z których liczymy średnie i odchylenie)
 struct PowerAcc {
   uint32_t n;
   double sumV, sumI, sumI2, sumP;
@@ -95,11 +95,11 @@ enum TestKind { TEST_IDLE, TEST_INFER };   // rodzaj testu energii
 
 static portMUX_TYPE g_accMux = portMUX_INITIALIZER_UNLOCKED;
 static PowerAcc g_accReport;            // okno raportowe (200 ms)
-static PowerAcc g_accTest;              // cały test (np. 30 s)
+static PowerAcc g_accTest;              // cały test
 static volatile bool g_testActive = false;
 
 
-// STAN PROGRAMU
+// Stan programu
 
 static WiFiServer g_server(TCP_PORT);
 static WiFiClient g_client;
@@ -124,10 +124,10 @@ static uint32_t g_liveWindows = 0;
 static double g_liveSumUs = 0.0;
 
 
-// ZADANIE POMIARU MOCY (rdzeń 0)
+// Zadanie pomiaru mocy (rdzeń 0)
 
 // Co iterację: odczyt napięcia na boczniku (Vsh) i napięcia szyny (Vbus).
-//   I [mA] = Vsh [mV] / R [Ω]     (prawo Ohma; 10 µV rozdzielczości -> 0,1 mA)
+//   I [mA] = Vsh [mV] / R [Ω]     (prawo Ohma -  10 µV rozdzielczości -> 0,1 mA)
 //   P [mW] = Vbus [V] * I [mA]    (Vbus = napięcie na VIN-, czyli na zasilaniu płytki)
 // vTaskDelay(1) oddaje procesor na 1 ms (tick FreeRTOS), żeby nie zagłodzić zadań WiFi i zadania bezczynności (watchdog). Daje to ok. 400-500 próbek/s.
 void powerTask(void*) {
@@ -323,7 +323,7 @@ bool wifiOn() {
 bool wifiIsOn() { return WiFi.status() == WL_CONNECTED; }
 
 
-// TESTY ENERGII
+// Testy energii
 void printSum(const char* label, const PowerAcc& a, float dur_s,
                      uint32_t nInf, double tInfUs) {
   if (a.n == 0) {
@@ -478,7 +478,7 @@ void serviceIds() {
 }
 
 
-// SKANER I2C
+// Skaner I2C
 void i2cScan() {
   if (xSemaphoreTake(g_i2cMutex, pdMS_TO_TICKS(500)) != pdTRUE) return;
   // AM2320 śpi i nie odpowiada na pierwsze wywołanie — budzimy go
