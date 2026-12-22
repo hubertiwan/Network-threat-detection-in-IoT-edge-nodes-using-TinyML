@@ -10,7 +10,6 @@ Użycie:
     python replay_sender.py 192.168.100.3
     python replay_sender.py 192.168.100.3 --delay 0.3 --limit 100
     python replay_sender.py 192.168.100.3 --attacks-only
-
 """
 import os
 import sys
