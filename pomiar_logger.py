@@ -2,7 +2,7 @@
 pomiar_logger.py — zapis i automatyzacja pomiarów energii ESP32 (INA219)
 
 Funkcjonalności:
-  1. Otwiera port szeregowy ESP32 i zapisuje wszystkie linie z czasem z laptopa
+  1. Otwiera port szeregowy ESP32 i zapisuje wszystkie linie z czasem
      do katalogu pomiary/<nazwa>_<data>/:
         raw.log      — wszystko, co przyszło (kopia bezpieczeństwa)
         pwr.csv      — linie PWR (moc co 200 ms) -> wykres przebiegu
