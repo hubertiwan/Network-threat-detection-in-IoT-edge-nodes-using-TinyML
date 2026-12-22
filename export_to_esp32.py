@@ -21,12 +21,12 @@ os.makedirs(ESP32_DIR, exist_ok=True)
 
 # Wybór modelu
 # MLP INT8 dynamic - najmniejszy dobry model (18.5 KB, F1=0.993)
-#MODEL_FILE = "MLP_int8_full.tflite"   # INT8 FULL: tylko taki działa na TFLite Micro (dynamic ma wejście float32)
-#USE_SEQUENCE = False   # False dla MLP (cechy statystyczne), True dla CNN (sekwencja)
+MODEL_FILE = "MLP_int8_full.tflite"   # INT8 FULL: tylko taki działa na TFLite Micro (dynamic ma wejście float32)
+USE_SEQUENCE = False   # False dla MLP (cechy statystyczne), True dla CNN (sekwencja)
 
 # Dla CNN odkomentować:
-MODEL_FILE = "1D_CNN_int8_full.tflite"
-USE_SEQUENCE = True
+#MODEL_FILE = "1D_CNN_int8_full.tflite"
+#USE_SEQUENCE = True
 
 print("=" * 70)
 print(f"\033[31mEksport modelu do ESP32: {MODEL_FILE}\033[0m")
