@@ -1,22 +1,15 @@
 """
-replay_sender.py — odtwarzanie okien ataków Edge-IIoTset do ESP32 (live demo)
-
-Para do firmware IDS_LIVE_hybrydowy.ino.
+replay_sender.py — odtwarzanie okien ataków Edge-IIoTset do ESP32
 
 Wysyła prawdziwe okna testowe (20 cech statystycznych) z Edge-IIoTset do ESP32 przez TCP, symulując strumień ruchu w czasie rzeczywistym.
 ESP32 klasyfikuje każde okno lokalnie i odsyła wynik.
-Skrypt zlicza zgodność (czy predykcja ESP32 == prawdziwa etykieta okna) - to daje live accuracy.
+Skrypt zlicza zgodność (czy predykcja ESP32 == prawdziwa etykieta okna)
 
-Wysyłamy cechy surowe (przed StandardScaler), bo normalizację robi ESP32 (ma wbudowane stats_mean/stats_scale).
-Dlatego potrzebny jest plik z surowymi cechami: X_test_stats_RAW.npy.
-Jeśli tylko znormalizowane X_test_stats.npy, użyć flagi --denormalize (odwróci StandardScaler ze
-scaler_params.json) albo wysłać już znormalizowane z flagą --already-normalized
-(wtedy w firmware trzeba pominąć normalizację - uwaga na końcu).
-
+Wysyłamy cechy surowe, normalizację robi ESP32.
 Użycie:
-    python replay_sender.py 192.168.1.42
-    python replay_sender.py 192.168.1.42 --delay 0.3 --limit 100
-    python replay_sender.py 192.168.1.42 --attacks-only
+    python replay_sender.py 192.168.100.3
+    python replay_sender.py 192.168.100.3 --delay 0.3 --limit 100
+    python replay_sender.py 192.168.100.3 --attacks-only
 
 """
 import os
