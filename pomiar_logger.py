@@ -1,10 +1,8 @@
 """
 pomiar_logger.py — zapis i automatyzacja pomiarów energii ESP32 (INA219)
 
-Para do firmware IDS_ESP32_FINAL.ino.
-
-CO ROBI:
-  1. Otwiera port szeregowy ESP32 i zapisuje WSZYSTKIE linie z czasem z laptopa
+Funkcjonalności:
+  1. Otwiera port szeregowy ESP32 i zapisuje wszystkie linie z czasem z laptopa
      do katalogu pomiary/<nazwa>_<data>/:
         raw.log      — wszystko, co przyszło (kopia bezpieczeństwa)
         pwr.csv      — linie PWR (moc co 200 ms) -> wykres przebiegu
@@ -20,15 +18,13 @@ CO ROBI:
   3. Bez --seq i --live działa jak Serial Monitor: to, co wpiszesz i
      zatwierdzisz Enterem, idzie do ESP32 (np. "status", "bench 1000").
 
-UŻYCIE (Windows: python, port np. COM5; Linux/macOS: /dev/ttyUSB0):
+Użycie:
   python pomiar_logger.py --port COM5 --name test
   python pomiar_logger.py --port COM5 --name mlp --seq 5 30
-  python pomiar_logger.py --port COM5 --name mlp_live --live --ip 192.168.1.42 --reps 5 --seconds 60 --rate 5
-  python pomiar_logger.py --port COM5 --name mlp_all --seq 5 30 --live --ip 192.168.1.42
+  python pomiar_logger.py --port COM5 --name mlp_live --live --ip 192.168.100.3 --reps 5 --seconds 60 --rate 5
+  python pomiar_logger.py --port COM5 --name mlp_all --seq 5 30 --live --ip 192.168.100.3
 
-WYMAGANIA: pip install pyserial numpy
-  Zamknij Serial Monitor w Arduino IDE — port może mieć tylko jeden program.
-
+Wymagania: pip install pyserial numpy
 """
 import argparse
 import csv
