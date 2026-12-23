@@ -27,19 +27,3 @@ System klasyfikuje ruch sieciowy bezpośrednio na mikrokontrolerze ESP32. Ruch j
 
 ## Dane
 Zbiór Edge-IIoTset (pliki PCAP) trzeba pobrać ze strony autorów zbioru i rozpakować do katalogu `data/`. Nie ma go w repozytorium.
-
-## Uruchomienie
-Skrypty uruchamia się z głównego katalogu repozytorium, w kolejności z pracy:
-
-```
-python python/01_pcap_preprocessing.py
-python python/02_train_mlp.py
-python python/03_train_1dcnn.py
-python python/04_train_catboost.py
-python python/04b_shuffle_test.py
-python python/07_optuna_mlp.py
-python python/08_optuna_cnn.py
-python python/05_quantization_pruning.py
-python python/06_memory_analysis.py
-python python/export_to_esp32.py
-```
