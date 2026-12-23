@@ -18,6 +18,8 @@ System klasyfikuje ruch sieciowy bezpośrednio na mikrokontrolerze ESP32. Ruch j
 | `IDS_ESP32_FINAL/` | program na ESP32: inferencja, serwer TCP, pomiar mocy (INA219) |
 | `pomiar_logger.py` | zapis danych z portu szeregowego do CSV, sterowanie testami, wysyłanie okien przez TCP |
 | `analiza_energii.py` | wyznaczanie energii metodą różnicową, tabele i wykresy |
+| `export_to_esp32.py` | |
+| `reply_sender.py` | |
 
 ## Wymagania
 - Python 3.10, zależności: `pip install -r requirements.txt`
